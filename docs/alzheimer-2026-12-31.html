@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alzheimer Dementia Daily &middot; 阿茲海默症文獻日報 &middot; 2026年12月31日</title>
+<meta name="description" content="2026年12月31日 阿茲海默症與失智症文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-section { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); margin-bottom: 12px; }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">&#x1F9E0;</div>
+    <div class="header-text">
+      <h1>Alzheimer Dementia Daily &middot; 阿茲海默症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">&#x1F4C5; 2026年12月31日</span>
+        <span class="badge badge-count">&#x1F4CA; 25 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>&#x1F4CB; 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於阿茲海默症與失智症之生物標記研發、疾病進展預測以及併症管理。其中，plasma p-tau217 在預測病程方面持續展現優異效能；irisin 作為運動誘導的神經保護因子與認知功能之相關性獲證實；同時，性別差異在危險因子與併症佈局上顯著差異；此外，睡眠呼吸暫停在 Down 症患者中與阿茲海默症進展關聯密切。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">&#x2B50;</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Plasma p-tau217 優於皮質厚度簽名預測阿茲海默症</h3>
+          <p class="journal-source">Religious Orders Study/Rush Memory and Aging Project &middot; Plasma p-tau217 outperforms cortical thickness signature in predicting Alzheimer dementia</p>
+          <p>流體生物標記 plasma p-tau217 在預測阿茲海默症方面顯著優於 MRI 導放 cortical thickness 簽名，c-statistic 達 0.74-0.81 超過 0.70-0.75，建議臨床上以血液檢驗作為首選非侵入性預測工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">平均年齡 84 歲的社區老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">plasma p-tau217 與 AD-CT 皮質厚度比較</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">兩種生物標記直接比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預測阿茲海默症診斷的準確度（c-statistic）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">tau蛋白</span><span class="tag">生物標記</span><span class="tag">神經影像</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38720951/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💪</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Irisin 與多域認知功能之關聯</h3>
+          <p class="journal-source">Alzheimer's disease cohort study &middot; Association between irisin and multidomain cognition in Alzheimer dementia</p>
+          <p>CSF 與血清 irisin 水平隨阿茲海默症進展而降低，與全球認知效率及記憶、執行功能、注意力、視空間能力與語言顯著相關，證明 irisin 作為潛在認知生物標記，提示運動對腦健康之正向調節意義。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">確認 AD 生物標記的患者（AD n=82, MCI n=44, SMC n=20）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">irisin 水平測定</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">認知功能表現比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">irisin 與多域認知功能的相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知功能</span><span class="tag">運動與身體活動</span><span class="tag">生物標記</span><span class="tag">神經退化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40560607/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">♀️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>性別差異在阿茲海默症 encephalopathy 之風險因子</h3>
+          <p class="journal-source">Large-scale retrospective cohort study &middot; Sex differences in risk factors for Alzheimer dementia encephalopathy patients</p>
+          <p>男性患者以高血壓、外周血管疾病、房顫、幻覺與外傷性頭部損傷為主要風險因子；女性患者則以骨質疏鬆、未指定癌症、焦慮、尿路感染、上呼吸道感染與胃腸潰瘍為主要風險因子，性別導向之風險因子差異明確，提示治療需求需分性別處理。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">128,769 位阿茲海默症患者（其中 41,266 位合併 encephalopathy）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">性別分層分析風險因子</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">男性與女性風險因子比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">性別特異性風險因子識別</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">性別差異</span><span class="tag">風險因素</span><span class="tag">社會決定因素</span><span class="tag">併症管理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40491970/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">😴</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Down 症患者睡眠呼吸暫停與阿茲海默症進展關聯</h3>
+          <p class="journal-source">Medicaid claims analysis 2011-2019 &middot; Obstructive sleep apnea and Alzheimer dementia in adults with Down syndrome</p>
+          <p>Down 症成年人睡眠呼吸暫停患病率高達 20.1%，經調整後發現 OSA 與阿茲海默症風險增加 1.08 倍，提示在 Down 症人群中評估與治療 OSA 可能有助於延緩認知衰退。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">118,539 位 Down 症成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">OSA 診斷與治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">有無 OSA 比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">阿茲海默症諸 claim 風險變異比</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">失智症</span><span class="tag">睡眠</span><span class="tag">Down 症</span><span class="tag">併症管理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40903895/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📅</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>預測 MCI 與阿茲海默症發病年齡之工具驗證</h3>
+          <p class="journal-source">Florey Dementia Index (FDI) prognostic study &middot; Development and validation of a tool to predict onset of MCI and Alzheimer dementia</p>
+          <p>Florey Dementia Index 可預測 MCI 發病誤差 2.78 年、AD 發病誤差 1.48 年，驗證結果顯示在生物標記富集群體中誤差更低（MCI 1.57 年、AD 0.70 年），成為輔助規劃長期照護與資源分配的實用工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">老年認知衰退群體（AIBL n=1665, ADNI n=2029, A4 n=93）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Florey Dementia Index 統計模型</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">預測年齡與臨床觀察年齡比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預測 MCI 與 AD 發病年齡之誤差</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">MCI</span><span class="tag">預防</span><span class="tag">生活品質</span><span class="tag">健康政策</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39775804/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">💰</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3> agitation 在阿茲海默症中的照護負擔與資源 utilisation</h3>
+          <p class="journal-source">Medicare claims analysis 2009-2016 &middot; Healthcare resource utilization among patients with agitation in Alzheimer dementia</p>
+          <p>阿茲海默症合併 agitation 者（36.5%）整體醫療成本顯著高於無 agitation 群組，平均年齡 83 歲，提示 agitation 是增加醫療成本與資源消耗的重要因子，需重視非藥物介入與症狀管理。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2,684,704 位阿茲海默症 Medicare 受益人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text"> agitation 介入比較</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">有無 agitation 群組比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">健康資源 utilisation 成本差異</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">agitation</span><span class="tag">照護者</span><span class="tag">健康政策</span><span class="tag">醫療成本</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39507604/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Metformin in Alzheimer Dementia Prevention (MAP) 臨床試驗方案</h3>
+          <p class="journal-source">Phase II/III clinical trial protocol &middot; Protocol for a Randomized Phase II/III Trial of Extended-Release Metformin in aMCI</p>
+          <p>評估延釋型二甲双胍在 aMCI 無糖尿病患者中的安全性與疗效，主要終點為自由回憶測驗變化，次要終點包含認知功能、腦MRI 皮質厚度、白質高信號面積與淀粉蛋白/tau 生物標記變化，旨在探索代謝介入於認知衰退之潛在修飾效果。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">aMCI 無糖尿病患者 n=326</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">extended-release metformin</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">placebo</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知衰退速度與生物標記變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">MCI</span><span class="tag">臨床試驗</span><span class="tag">藥物治療</span><span class="tag">預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40434891/" target="_blank">閱讀原文 &#8594;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">&#x1F4DA;</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Transdermal Methylphenidate for Apathy in Alzheimer Dementia</h3>
+          <p class="journal-source"></p>
+          <p>Transdermal methylphenidate may be effective in reducing apathy symptoms in Alzheimer dementia patients.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">agitation</span><span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42471199/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Galantamine-Induced Akathisia in a Patient With Alzheimer Dementia</h3>
+          <p class="journal-source"></p>
+          <p>Galantamine can induce akathisia, a movement disorder, in Alzheimer dementia patients, requiring clinical vigilance.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物副作用</span><span class="tag">運動症狀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41214481/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Does Neurodegeneration Lag Behind Tau Deposition in Alzheimer Dementia</h3>
+          <p class="journal-source"></p>
+          <p>Investigates the temporal relationship between neurodegeneration and tau deposition in Alzheimer dementia pathology.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">tau蛋白</span><span class="tag">病理機制</span>
+            <a href="#" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚩</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>FALLS PREDICT FASTER PROGRESSION OF ALZHEIMER DEMENTIA</h3>
+          <p class="journal-source"></p>
+          <p>Falls are identified as a predictor of faster progression in Alzheimer dementia, highlighting the importance of fall prevention.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">跌倒預防</span><span class="tag">疾病進展</span>
+            <a href="#" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Brexpiprazole-Induced Rhabdomyolysis and Extrapyramidal Symptoms in an Alzheimer Dementia Patient on Rivastigmine</h3>
+          <p class="journal-source"></p>
+          <p>Brexpiprazole can cause serious adverse effects like rhabdomyolysis and extrapyramidal symptoms in patients on rivastigmine, demanding careful medication management.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">藥物副作用</span><span class="tag">extrapyramidal symptoms</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41186427/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Occurrence of Obstructive Sleep Apnea and Its Association With Alzheimer Dementia in Medicaid-Enrolled Adults With Down Syndrome, 2011-2019</h3>
+          <p class="journal-source"></p>
+          <p>OSA is common in adults with Down syndrome and associated with increased risk of Alzheimer dementia, emphasizing the need for screening and treatment.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">Down 症</span><span class="tag">睡眠</span><span class="tag">併症管理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40903895/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖼️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Alzheimer Dementia Confirmed by FDG-PET After Negative Neuropsychological Testing: A Case Series</h3>
+          <p class="journal-source"></p>
+          <p>Case series showing FDG-PET can confirm Alzheimer dementia even when neuropsychological testing is negative, valuable for diagnostic challenges.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經影像</span><span class="tag">診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39705616/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📈</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Cognitive Enhancers Significantly Improve Mini-Mental State Examination Score in Patients With Alzheimer Dementia</h3>
+          <p class="journal-source"></p>
+          <p>Cognitive enhancers significantly improve MMSE scores in Alzheimer dementia, reaffirming the symptomatic benefit of existing pharmacotherapy.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">認知功能</span><span class="tag">藥物治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39028794/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🛤️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Standardizing Care for Agitation in Alzheimer’ Dementia: Results from a Randomized Controlled Trial of an Integrated Care Pathway versus Usual Care ‐The StaN trial</h3>
+          <p class="journal-source"></p>
+          <p>Results from a randomized controlled trial comparing an integrated care pathway versus usual care for agitation in Alzheimer dementia.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">agitation</span><span class="tag">照護路徑</span>
+            <a href="#" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>MRI-Derived AD Signature of Cortical Thinning and Plasma P-Tau217 for Predicting Alzheimer Dementia Among Community-Dwelling Older Adults</h3>
+          <p class="journal-source"></p>
+          <p>Plasma p-tau217 outperforms cortical thickness signature in predicting Alzheimer dementia, consistent with top pick analysis.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">tau蛋白</span><span class="tag">生物標記</span><span class="tag">神經影像</span><span class="tag">預測</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38720951/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📅</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Development and Validation of a Tool to Predict Onset of Mild Cognitive Impairment and Alzheimer Dementia</h3>
+          <p class="journal-source"></p>
+          <p>Prognostic study developing and validating the Florey Dementia Index to predict age at onset of MCI and AD, showing mean absolute errors of 2.78 years for MCI and 1.48 years for AD.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">MCI</span><span class="tag">預防</span><span class="tag">工具驗證</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39775804/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Factors affecting progression of non-Alzheimer dementia: a retrospective analysis with long-term follow-up</h3>
+          <p class="journal-source"></p>
+          <p>Identifies Fazekas grading and hippocampal atrophy as significant predictors of disease progression in non-Alzheimer's dementias, while many comorbidities showed no significant association.</p>
+          <div class="card-footer">
+            <span class="tag">血管性失智症</span><span class="tag">路易體失智症</span><span class="tag">額顳葉失智症</span><span class="tag">疾病進展</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/37920834/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💰</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Healthcare Resource Utilization Among Patients With Agitation in Alzheimer Dementia</h3>
+          <p class="journal-source"></p>
+          <p>Agitation in Alzheimer dementia is associated with significantly higher healthcare costs and resource utilization, emphasizing the need for effective agitation management strategies.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">agitation</span><span class="tag">成本</span><span class="tag">資源 utilisation</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39507604/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Young-Onset Alzheimer Dementia Due to a Novel Pathogenic Presenilin 1 Variant Initially Misdiagnosed as Autoimmune Encephalitis</h3>
+          <p class="journal-source"></p>
+          <p>A novel PSEN1 variant causing young-onset Alzheimer dementia initially misdiagnosed as autoimmune encephalitis, underscoring the need for genetic testing in atypical presentations.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">遺傳學</span><span class="tag">年齡起病</span><span class="tag">誤診</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39024526/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Alzheimer Dementia Among Individuals With Down Syndrome</h3>
+          <p class="journal-source"></p>
+          <p>Comprehensively describes the epidemiology of Alzheimer dementia in adults with Down syndrome, noting high incidence and early age of onset, with mean age at incident diagnosis 54.5 years.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">Down 症</span><span class="tag">流行病學</span><span class="tag">預後</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39312235/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">♀️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Sex differences in risk factors for Alzheimer dementia encephalopathy patients</h3>
+          <p class="journal-source"></p>
+          <p>Large-scale study identifying sex-specific risk factors for Alzheimer dementia with encephalopathy, highlighting hypertension and vascular disease in males, and osteoporosis and infections in females.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">性別差異</span><span class="tag">風險因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40491970/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧲</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Safety and Usability of Novel Repetitive Transcranial Magnetic Stimulation in Alzheimer and Mild Cognitive Impairment</h3>
+          <p class="journal-source"></p>
+          <p>Evaluates the safety and usability of novel repetitive transcranial magnetic stimulation in Alzheimer and MCI patients.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">神經調節</span><span class="tag">治療</span>
+            <a href="#" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❤️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Alzheimer Dementia Detection Based on Time-series Instability of Heart Rate</h3>
+          <p class="journal-source"></p>
+          <p>Proposes a method for early Alzheimer dementia detection based on heart rate time-series instability using unconstrained mattress sensors, with ~98% accuracy in experimental settings.</p>
+          <div class="card-footer">
+            <span class="tag">阿茲海默症</span><span class="tag">早期檢測</span><span class="tag">數位生物標記</span><span class="tag"> wearable device</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38082731/" target="_blank">PubMed &#8594;</a>
+          </div>
+        </div></div>
+
+  
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">&#x1F3F7;&#xFE0F;</span>關鍵字</div><div class="keywords"><span class="keyword">阿茲海默症</span><span class="keyword">失智症</span><span class="keyword">生物標記</span><span class="keyword">tau蛋白</span><span class="keyword">認知功能</span><span class="keyword">臨床試驗</span><span class="keyword">預防</span><span class="keyword">睡眠</span><span class="keyword">Down 症</span><span class="keyword">性別差異</span></div></div>
+
+  <div class="links-section">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">&#x1F3E5;</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">&#8594;</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">&#x1F4E8;</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">&#8594;</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">&#x2615;</span>
+      <span class="link-name">Buy Me a Coffee</span>
+      <span class="link-arrow">&#8594;</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/alzheimer-dementia">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
